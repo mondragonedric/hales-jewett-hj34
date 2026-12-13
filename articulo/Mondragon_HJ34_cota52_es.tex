@@ -1,0 +1,113 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setstretch{1.0}
+\setlist{nosep,leftmargin=1.5em}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.35em}
+\pagestyle{fancy}
+\fancyhf{}
+\AtBeginDocument{\justifying}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+\justifying
+
+\begin{center}
+  {\LARGE\bfseries Un coloreo de 4 colores del símplex $T_{51}$ y la cota $HJ(3,4)\geq 52$}\par
+  \vspace{1.1em}
+  {\large Edric Mondragón Herrera}\par
+  \vspace{0.35em}
+  Tecnológico de Estudios Superiores de Chalco (TESCHA), México\par
+  \vspace{0.35em}
+  13 de diciembre de 2026
+\end{center}
+
+\vspace{0.6em}
+\begin{center}\textbf{Resumen}\end{center}
+
+Se aplica un coloreo de 4 colores a las ternas de un conjunto de 3 números ordenados cuya suma es 51, en el que ninguna tripleta de esquina es monocromática. Por el lema de Mouhib y Halbeisen, esto implica que en el conjunto de palabras de longitud 51 sobre $\{0,1,2\}$, ninguna línea es monocromática y de ahí se obtiene $HJ(3,4)\geq 52$.
+
+Para obtener este resultado se aplicó un método computacional llamado búsqueda local, en la cual se empezaba con una solución inicial y se modificaba para mejorarla asignando uno de los 4 colores a cada celda del símplex, revisando las tripletas de esquina y detectando aquellas que tienen sus tres celdas del mismo color.
+
+El coloreo se verificó con programas, \texttt{verify\_independiente.py} y \texttt{verify.py}, que revisaron 23 426 tripletas de esquina de $T_{51}$ y no encontraron tripletas monocromáticas. El certificado es un archivo que contiene la distribución de los colores correspondientes según su celda del símplex, formada por varias filas de números del 0 al 3 donde cada número representa el color asignado. El trabajo no ha sido revisado por pares, la mejor cota encontrada en la literatura fue de 51 y no se encontró coloreo para $N = 52$, esto sin implicar que pueda o no existir un coloreo válido.
+
+\section{Planteamiento}
+
+El número de Hales--Jewett $HJ(3,4)$ es el menor $n$ tal que cualquier coloreo con 4 colores de las palabras de longitud $n$ sobre $\{0,1,2\}$ siempre contiene una línea combinatoria monocromática.
+
+Una línea combinatoria se forma así: se eligen algunas posiciones de una palabra, se dejan las demás fijas y en todas las posiciones elegidas (al menos una) se coloca la misma letra que va cambiando entre 0, 1 y 2. Por ejemplo, $0*1$ genera las palabras 001, 011 y 021.
+
+Para probar que $HJ(3,4)\geq N + 1$ basta con encontrar un coloreo de cuatro colores de las palabras de longitud $N$ que no contenga ninguna línea combinatoria monocromática.
+
+Aquí se construye ese coloreo para $N = 51$, resultando en $HJ(3,4)\geq 52$.
+
+\section{Simetría y tripletas}
+
+Como existen $3^N$ palabras, se utiliza un coloreo simétrico, en el que el color de una palabra depende solo de la cantidad de veces que aparece cada símbolo (0, 1 y 2).
+
+A cada palabra se le asocia la terna $(a, b, c)$, donde $a$, $b$ y $c$ son las cantidades de ceros, unos y doses, respectivamente, y se cumple $a + b + c = N$.
+
+El conjunto de todas estas ternas es el símplex $T_N$, con $C(N+2, 2)$ celdas. Para $N = 51$, son 1 378 celdas.
+
+Una tripleta de esquina es un conjunto de tres celdas del símplex de la forma
+\[
+\{u + k\cdot e_0,\ u + k\cdot e_1,\ u + k\cdot e_2\},
+\]
+donde $u$ representa las cantidades de símbolos de las posiciones fijas, que suman $N - k$, y $k$ es la cantidad de posiciones variables, $k\geq 1$, y cada vector $e_i$ representa el vector con un 1 en la posición $i$ y ceros en las demás.
+
+\section{Lema (Mouhib--Halbeisen)}
+
+Un coloreo simétrico de las palabras de longitud $N$ no tiene líneas monocromáticas si y solo si ninguna tripleta de esquina del símplex $T_N$ es monocromática.
+
+Una línea con $k$ posiciones variables y posiciones fijas con conteos $u$ genera tres palabras cuyas ternas son: $u + k\cdot e_0$, $u + k\cdot e_1$, $u + k\cdot e_2$.
+
+Recíprocamente, dada una tripleta con $u$ y $k$, basta escribir las letras que indica $u$ y dejar $k$ asteriscos para obtener una línea que la produce.
+
+\section{Método}
+
+Para encontrar un coloreo válido se usó una búsqueda local, que empezaba con una solución inicial, revisaba las tripletas de esquina y detectaba tripletas monocromáticas para afinar las modificaciones del color aplicado a las celdas, repitiendo hasta que ya no queda ninguna tripleta monocromática; entonces se encuentra el coloreo.
+
+Una búsqueda simple tiene como principal problema el repetir los mismos cambios o movimientos sin conseguir una solución; esto se evita utilizando una prohibición para ciertos cambios durante un tiempo, aumentando también los pesos de las tripletas que siguen siendo problemáticas, dándoles mayor prioridad.
+
+Para empezar cada $N$ se reutiliza el último coloreo válido sin tripletas monocromáticas y así quedan libres las celdas distintas a las ya coloreadas.
+
+\section{Verificación y alcance}
+
+El coloreo se verificó con programas, \texttt{verify\_independiente.py} y \texttt{verify.py}, que revisaron 23 426 tripletas de esquina de $T_{51}$ y no encontraron tripletas monocromáticas.
+
+La mejor cota encontrada en la literatura fue de 51. En este trabajo no se encontró un coloreo para $T_{52}$, lo cual no demuestra ni niega su existencia. El trabajo no ha sido revisado por pares.
+
+\section*{Referencias}
+
+[1] Mouhib, Halbeisen. \emph{Lower bounds for the Hales--Jewett numbers via symmetric and one-weight colorings}. arXiv:2606.22155.
+
+[2] Mouhib. \emph{More lower bounds for Hales--Jewett and van der Waerden numbers}. arXiv:2611.22205.
+
+[3] Farnsworth, Conlon, Robertson. \emph{On Hales--Jewett and related numbers}. arXiv:2607.18111.
+
+\section*{Agradecimientos y declaración}
+
+Este trabajo está basado en el marco de coloreos simétricos desarrollado por Mouhib y Halbeisen (arXiv:2606.22155), así como en el procedimiento de búsqueda presentado por Mouhib (arXiv:2611.22205); crédito a sus respectivos autores.
+
+El autor, Edric Mondragón Herrera, realizó los cálculos computacionales y es responsable del contenido. El código y los programas de verificación fueron desarrollados con asistencia sustancial de Claude Sonnet 5.5 (Anthropic) el cual también apoyó en la revisión de este documento.
+
+El código, los certificados y los programas de verificación están disponibles en: \url{https://github.com/mondragonedric/hales-jewett-hj34}
+
+\end{document}
