@@ -1,0 +1,116 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.15em}
+\setstretch{1.0}
+\setlist{nosep,leftmargin=1.5em}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.35em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+\justifying
+
+\begin{center}
+  {\LARGE\bfseries A 4-colouring of the simplex $T_{51}$ and the bound $HJ(3,4)\geq 52$}\par
+  \vspace{1.1em}
+  {\large Edric Mondragón Herrera}\par
+  \vspace{0.35em}
+  Tecnológico de Estudios Superiores de Chalco (TESCHA), Mexico\par
+  \vspace{0.35em}
+  December 13, 2026
+\end{center}
+
+\vspace{0.6em}
+\begin{center}\textbf{Abstract}\end{center}
+
+A 4-colouring is given of the triples of non-negative integers with sum 51, with no monochromatic corner triples. By the Mouhib and Halbeisen lemma on symmetric colourings, this implies that in the set of words of length 51 over $\{0,1,2\}$, no line is monochromatic, and from this we obtain $HJ(3,4)\geq 52$.
+
+To obtain this result, a computational method called local search was used. It began with an initial solution and modified it to improve it by assigning one of the 4 colours to each cell of the simplex, checking the corner triples and detecting those whose three cells have the same colour.
+
+The colouring was verified with the programs \texttt{verify\_independiente.py} and \texttt{verify.py}, which checked 23 426 corner triples of $T_{51}$ and found no monochromatic corner triples. The certificate is a file containing the distribution of the corresponding colours according to their simplex cell, made up of several rows of numbers from 0 to 3, where each number represents the assigned colour. The work has not been peer-reviewed, the best bound found in the literature was 51, and no colouring was found for $N = 52$, without this implying that a valid colouring may or may not exist.
+
+\section{Statement of the problem}
+
+The Hales--Jewett number $HJ(3,4)$ is the smallest $n$ such that any 4-colouring of the words of length $n$ over $\{0,1,2\}$ always contains a monochromatic combinatorial line.
+
+A combinatorial line is formed as follows: some positions of a word are selected, the remaining positions are kept fixed, and the same letter is placed in all the selected positions (at least one), changing that letter among 0, 1, and 2. For example, $0*1$ generates the words 001, 011, and 021.
+
+To prove that $HJ(3,4)\geq N + 1$, it is enough to find a 4-colouring of the words of length $N$ that contains no monochromatic combinatorial line.
+
+Here this colouring is constructed for $N = 51$, resulting in $HJ(3,4)\geq 52$.
+
+\section{Symmetry and corner triples}
+
+Since there are $3^N$ words, a symmetric colouring is used, in which the colour of a word depends only on the number of times each symbol (0, 1, and 2) appears.
+
+Each word is associated with the triple $(a,b,c)$, where $a$, $b$, and $c$ are the numbers of zeros, ones, and twos, respectively, and they satisfy $a + b + c = N$.
+
+The set of all these triples is the simplex $T_N$, with $C(N+2, 2)$ cells. For $N = 51$, there are 1 378 cells.
+
+A corner triple is a set of three cells of the simplex of the form
+\[
+\{u + k\cdot e_0,\ u + k\cdot e_1,\ u + k\cdot e_2\},
+\]
+where $u$ represents the numbers of symbols in the fixed positions, which add up to $N-k$, and $k$ is the number of variable positions, $k\geq 1$, and each vector $e_i$ represents the vector with a 1 in position $i$ and zeros in the others.
+
+\section{Lemma (Mouhib--Halbeisen)}
+
+A symmetric colouring of the words of length $N$ has no monochromatic lines if and only if no corner triple of the simplex $T_N$ is monochromatic.
+
+A line with $k$ variable positions and fixed positions with counts $u$ generates three words whose triples are: $u + k\cdot e_0$, $u + k\cdot e_1$, and $u + k\cdot e_2$.
+
+Conversely, given a triple with $u$ and $k$, it is enough to write the letters indicated by $u$ and leave $k$ asterisks to obtain a line that produces it.
+
+\section{Method}
+
+To find a valid colouring, a local search was used. It began with an initial solution, checked the corner triples, and detected monochromatic triples in order to refine the changes made to the colours of the cells. This was repeated until no monochromatic triple remained; at that point, the colouring was found.
+
+The main problem with a simple search is that it may repeat the same changes or moves without finding a solution; this is avoided by using a prohibition on certain changes for a period of time, also increasing the weights of the triples that remain problematic, giving them higher priority.
+
+To start each $N$, the last valid colouring without monochromatic corner triples is reused, so that the cells other than those already coloured remain free.
+
+\section{Verification and scope}
+
+The colouring was verified with the programs \texttt{verify\_independiente.py} and \texttt{verify.py}, which checked 23 426 corner triples of $T_{51}$ and found no monochromatic corner triples.
+
+The best bound found in the literature was 51. In this work, no colouring was found for $T_{52}$, which neither proves nor rules out its existence. The work has not been peer-reviewed.
+
+\section*{References}
+
+[1] Mouhib, Halbeisen. \emph{Lower bounds for the Hales--Jewett numbers via symmetric and one-weight colorings}. arXiv:2606.22155.
+
+[2] Mouhib. \emph{More lower bounds for Hales--Jewett and van der Waerden numbers}. arXiv:2611.22205.
+
+[3] Farnsworth, Conlon, Robertson. \emph{On Hales--Jewett and related numbers}. arXiv:2607.18111.
+
+\section*{Acknowledgements and declaration}
+
+This work is based on the symmetric-colouring framework developed by Mouhib and Halbeisen (arXiv:2606.22155), as well as the search procedure presented by Mouhib (arXiv:2611.22205); credit is given to their respective authors.
+
+The author, Edric Mondragón Herrera, carried out the computational calculations and is responsible for the content. The code and verification programs were developed with substantial assistance from Claude Sonnet 5.5 (Anthropic), which also supported the review of this document.
+
+The code, certificates, and verification programs are available at: \url{https://github.com/mondragonedric/hales-jewett-hj34}
+
+
+\par\vspace{0.45em}
+\noindent\textit{Translation done with the help of Google Translate.}
+
+\end{document}
