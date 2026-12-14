@@ -41,13 +41,13 @@
 \vspace{0.6em}
 \begin{center}\textbf{Abstract}\end{center}
 
-A 4-colouring is given of the triples of non-negative integers with sum 51, with no monochromatic corner triples. By the Mouhib and Halbeisen lemma on symmetric colourings, this implies that in the set of words of length 51 over $\{0,1,2\}$, no line is monochromatic, and from this we obtain $HJ(3,4)\geq 52$.
+The triples of a set of three ordered numbers whose sum is 51 are assigned four colours, in such a way that no corner triple is monochromatic. By the Mouhib and Halbeisen lemma on symmetric colourings, this implies that in the set of words of length 51 over $\{0,1,2\}$, no line is monochromatic, and from this we obtain $HJ(3,4)\geq 52$.
 
 To obtain this result, a computational method called local search was used. It began with an initial solution and modified it to improve it by assigning one of the 4 colours to each cell of the simplex, checking the corner triples and detecting those whose three cells have the same colour.
 
-The colouring was verified with the programs \texttt{verify\_independiente.py} and \texttt{verify.py}, which checked 23 426 corner triples of $T_{51}$ and found no monochromatic corner triples. The certificate is a file containing the distribution of the corresponding colours according to their simplex cell, made up of several rows of numbers from 0 to 3, where each number represents the assigned colour. The work has not been peer-reviewed, the best bound found in the literature was 51, and no colouring was found for $N = 52$, without this implying that a valid colouring may or may not exist.
+The colouring was verified with the programs, \texttt{verify\_independiente.py} and \texttt{verify.py}, which checked 23 426 corner triples of $T_{51}$ and found no monochromatic corner triples. The certificate is a file containing the distribution of the corresponding colours according to their simplex cell, made up of several rows of numbers from 0 to 3, where each number represents the assigned colour. The work has not been peer-reviewed, the best bound found in the literature was 51, and no colouring was found for $N = 52$, without this implying that a valid colouring may or may not exist.
 
-\section{Statement of the problem}
+\section{Setting}
 
 The Hales--Jewett number $HJ(3,4)$ is the smallest $n$ such that any 4-colouring of the words of length $n$ over $\{0,1,2\}$ always contains a monochromatic combinatorial line.
 
@@ -89,7 +89,7 @@ To start each $N$, the last valid colouring without monochromatic corner triples
 
 \section{Verification and scope}
 
-The colouring was verified with the programs \texttt{verify\_independiente.py} and \texttt{verify.py}, which checked 23 426 corner triples of $T_{51}$ and found no monochromatic corner triples.
+The colouring was verified with the programs, \texttt{verify\_independiente.py} and \texttt{verify.py}, which checked 23 426 corner triples of $T_{51}$ and found no monochromatic corner triples.
 
 The best bound found in the literature was 51. In this work, no colouring was found for $T_{52}$, which neither proves nor rules out its existence. The work has not been peer-reviewed.
 
@@ -107,10 +107,6 @@ This work is based on the symmetric-colouring framework developed by Mouhib and 
 
 The author, Edric Mondragón Herrera, carried out the computational calculations and is responsible for the content. The code and verification programs were developed with substantial assistance from Claude Sonnet 5.5 (Anthropic), which also supported the review of this document.
 
-The code, certificates, and verification programs are available at: \url{https://github.com/mondragonedric/hales-jewett-hj34} (DOI: \url{https://doi.org/10.5281/zenodo.25161035}).
-
-
-\par\vspace{0.45em}
-\noindent\textit{Translation done with the help of Google Translate.}
+The code, certificates, and verification programs are available at: \url{https://github.com/mondragonedric/hales-jewett-hj34}
 
 \end{document}
